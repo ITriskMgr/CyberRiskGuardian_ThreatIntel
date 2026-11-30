@@ -52,7 +52,7 @@ and absent by default: this edition is a **drop-in replacement** for Core.
 
 ## Desktop application — try it without installing anything else
 
-**[CyberRiskGuardian Desktop 1.9.2 Beta](desktop/)** is a standalone edition of the same method that
+**[CyberRiskGuardian Desktop 1.9.5 Beta](desktop/)** is a standalone edition of the same method that
 runs entirely in your browser, offline, with your data staying on your computer. It includes the
 **Security Policy Writer** (it drafts the policy set in English and French for ISP management) and a
 **Claude Dashboard** pack for the KRI dashboard (built in Claude with the `crg-dashboard` skill). It needs neither this
@@ -61,7 +61,7 @@ plugin nor an AI provider, and it shares the engine: the MediBec baseline is the
 
 | | |
 |---|---|
-| **Installable version** | [`desktop/dist/CyberRiskGuardian_Desktop_v1.9.2-beta.zip`](desktop/dist/CyberRiskGuardian_Desktop_v1.9.2-beta.zip) — everything included (Community edition; `…-beta-commercial.zip` cites CIS Controls by identifier only) |
+| **Installable version** | [`desktop/dist/CyberRiskGuardian_Desktop_v1.9.5-beta.zip`](desktop/dist/CyberRiskGuardian_Desktop_v1.9.5-beta.zip) — everything included (Community edition; `…-beta-commercial.zip` cites CIS Controls by identifier only) |
 | **Installation instructions** | [`desktop/app/INSTALL.md`](desktop/app/INSTALL.md) — English and French · [print version, Windows and macOS side by side](desktop/app/INSTALL-Windows-macOS-EN-FR.pdf) |
 | **What it does** | [`desktop/README.md`](desktop/README.md) · the full guide in [`desktop/app/USER-GUIDE.md`](desktop/app/USER-GUIDE.md) |
 
