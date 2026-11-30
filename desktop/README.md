@@ -1,6 +1,6 @@
 # CyberRiskGuardian Desktop — with Threat Intel features
 
-**Version 1.9.2 Beta (1.9.x).** For teaching, exploration and method validation. Validate
+**Version 1.9.5 Beta (1.9.x).** For teaching, exploration and method validation. Validate
 every result before it supports a real decision.
 
 A desktop companion to the CyberRiskGuardian method that runs entirely in your browser, offline, with
@@ -17,7 +17,7 @@ supported by the [CyberRiskGuardian Ontology (CRGO)](https://w3id.org/crgo/).
 
 | | |
 |---|---|
-| **Download** | [`dist/CyberRiskGuardian_Desktop_v1.9.2-beta.zip`](dist/CyberRiskGuardian_Desktop_v1.9.2-beta.zip) — about 7 MB, everything included; check it against [`…zip.sha256`](https://github.com/ITriskMgr/CyberRiskGuardian_ThreatIntel/releases/tag/desktop-v1.9.2) from the release |
+| **Download** | [`dist/CyberRiskGuardian_Desktop_v1.9.5-beta.zip`](dist/CyberRiskGuardian_Desktop_v1.9.5-beta.zip) — about 7 MB, everything included (Community edition; `…-beta-commercial.zip` cites CIS Controls by identifier only); check it against [`…zip.sha256`](https://github.com/ITriskMgr/CyberRiskGuardian_ThreatIntel/releases/tag/desktop-v1.9.5) from the release |
 | **Install** | [`app/INSTALL.md`](app/INSTALL.md) — one page, **in English and in French** |
 | **Print version** | [`app/INSTALL-Windows-macOS-EN-FR.pdf`](app/INSTALL-Windows-macOS-EN-FR.pdf) — Windows and macOS side by side, 14 pages |
 
@@ -41,6 +41,23 @@ Nothing in the package points at anyone else's folders. The feeds folder — whe
 briefing and any API keys live — defaults to `~/Downloads/CyberRiskGuardian-feeds` on your own machine
 and moves with one line in `feeds-dir.txt`; the optional shared Google Drive folders start empty and
 are set in Settings → Links & shared folders. Section 5 of the installation instructions covers both.
+
+## What is new in 1.9.5
+
+Classroom and Exercises, the book's October 2026 standards baseline, and French corrections, with Threat Live-feed
+plugin 1.9.5 alongside. **No formula changed**: MediBec **84,305 / 41,023** and CanaRetail **27,526 / 16,049** in every
+engine; data version stays 7 (no migration).
+- **Classroom and Exercises:** signed assignment, quiz, exercise and course packs moved as files between the instructor's
+  application and the students' copies (no server); the book's 420 review questions in English and French (public answer
+  key only); four fictional tabletop exercises.
+- **Standards baseline:** NIST SP 800-218 SSDF 1.1 as a declared catalogue, new methods-register entries, updated policy
+  templates; Security Policy Writer 0.1.2.
+- **Local thinking models** (Qwen3 and others) no longer return empty answers: the helper turns thinking off.
+- **French:** Québec usage corrections, kept by a new check.
+
+The packages in `dist/` are the published 1.9.5 release, byte for byte. Changes merged since (error messages that stay
+until read, the Windows launcher without `wmic`, signed updates, screening fixes) come with the next release: see
+`app/CHANGELOG.md`, *Unreleased*. Versions 1.9.1 to 1.9.4 are described there too.
 
 ## What is new in 1.9.0
 
