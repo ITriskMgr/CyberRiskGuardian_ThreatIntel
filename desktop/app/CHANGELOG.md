@@ -1,6 +1,10 @@
 # Changelog — CyberRiskGuardian Desktop (with Threat Live-feed)
 
-## Unreleased
+## 1.9.6 Beta — date set at publication
+
+The changes merged after 1.9.5. **No formula changed**: MediBec **84,305 / 41,023** and CanaRetail **27,526 / 16,049**
+are unchanged in every engine. Data version stays 7 (no migration). Threat Live-feed plugin stays 1.9.5 (no plugin change).
+First release signed with the pinned minisign key (`docs/RELEASE-SIGNING.md`).
 
 ### Fixed — error messages stay until they are read (tester report on 1.9.3)
 - **An error message no longer vanishes after a few seconds.** A failed request (for example an AI provider refusing a

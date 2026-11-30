@@ -3,6 +3,11 @@
 All notable changes to **CyberRiskGuardian with Threat Live-feed**.
 Lineage: derived from CyberRiskGuardian v1.1.0 (the Core edition, retired on 19 November 2026).
 
+## 1.9.6 — with Desktop 1.9.6 Beta — date set at publication
+
+**No plugin change and no formula change.** The plugin and the desktop application share one version number
+(`desktop/app/tools/version_check.py`), so the plugin follows the desktop to 1.9.6. Desktop changes: `desktop/app/CHANGELOG.md`.
+
 ## 1.9.5 — with Desktop 1.9.5 Beta — 19 November 2026
 
 Textbook skill 2.1.0 (English and French at v2.51b). **No formula change.**
