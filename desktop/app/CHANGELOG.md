@@ -1,6 +1,21 @@
 # Changelog — CyberRiskGuardian Desktop (with Threat Live-feed)
 
-## Unreleased
+## 1.9.6 Beta — date set at publication
+
+The changes merged after 1.9.5. **No formula changed**: MediBec **84,305 / 41,023** and CanaRetail **27,526 / 16,049**
+are unchanged in every engine. Data version stays 7 (no migration). Threat Live-feed plugin stays 1.9.5 (no plugin change).
+First release signed with the pinned minisign key (`docs/RELEASE-SIGNING.md`).
+
+### Fixed — the update check offers each copy its own edition
+- **Every edition was offered the commercial ZIP.** The update check took the first ZIP of the newest release, and GitHub
+  lists a release's files by name, so a Community or Educational copy was offered `…-beta-commercial.zip` (CIS Controls by
+  identifier only, no instructor side). Found while preparing this release; confirmed against the published release list.
+- **The helper now reads its own edition** (`js/edition.js`) and takes only that edition's ZIP, never another's: a
+  commercial copy is not offered the Community ZIP (decision D3), and the 1.9.2–1.9.5 `…-beta-<edition>.zip` names are ignored.
+- **New names for the paid editions:** `CyberRiskGuardian_Desktop_Commercial_v<version>-beta.zip` and
+  `…_Educational_v…` (`tools/package_desktop.py`). The update check of 1.9.5 and earlier cannot match them, so those copies
+  are offered the Community ZIP only. The Community name is unchanged. The 1.9.5 release files are renamed the same way.
+- Tests: `test_helper_guard.py` `UpdateEdition` (4).
 
 ### Fixed — error messages stay until they are read (tester report on 1.9.3)
 - **An error message no longer vanishes after a few seconds.** A failed request (for example an AI provider refusing a

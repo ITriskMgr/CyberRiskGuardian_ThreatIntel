@@ -61,7 +61,7 @@ plugin nor an AI provider, and it shares the engine: the MediBec baseline is the
 
 | | |
 |---|---|
-| **Installable version** | [`desktop/dist/CyberRiskGuardian_Desktop_v1.9.5-beta.zip`](desktop/dist/CyberRiskGuardian_Desktop_v1.9.5-beta.zip) — everything included (Community edition; `…-beta-commercial.zip` cites CIS Controls by identifier only) |
+| **Installable version** | [`desktop/dist/CyberRiskGuardian_Desktop_v1.9.5-beta.zip`](desktop/dist/CyberRiskGuardian_Desktop_v1.9.5-beta.zip) — everything included (Community edition; `CyberRiskGuardian_Desktop_Commercial_v1.9.5-beta.zip` cites CIS Controls by identifier only) |
 | **Installation instructions** | [`desktop/app/INSTALL.md`](desktop/app/INSTALL.md) — English and French · [print version, Windows and macOS side by side](desktop/app/INSTALL-Windows-macOS-EN-FR.pdf) |
 | **What it does** | [`desktop/README.md`](desktop/README.md) · the full guide in [`desktop/app/USER-GUIDE.md`](desktop/app/USER-GUIDE.md) |
 
