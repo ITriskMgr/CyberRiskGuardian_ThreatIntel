@@ -12,11 +12,13 @@ What it does
      carries CIS identifiers only (checked over every text file of the copy; data/crgo-snapshot.json holds CRGO's own
      paraphrases, never CIS text), until CIS approves the titles in a paid product (the Community and Educational
      editions keep the titles with the CIS notice);
-  4. writes CyberRiskGuardian_Desktop_v<version>-<channel>[-<edition>].zip and its .sha256 next to it (PUBLISHING.md §4).
+  4. writes CyberRiskGuardian_Desktop[_<Edition>]_v<version>-<channel>.zip and its .sha256 next to it (PUBLISHING.md §4):
+     Commercial and Educational carry the edition before the version, a name the update check of 1.9.5 and earlier
+     cannot match (1.9.6), so those copies are offered the Community zip only and never another paid edition.
   5. with --sign, runs `minisign -S` with the author's secret key (kept outside the repository, password-protected) and
      verifies the result with crg_signing.py against the public key pinned in serve.py (UPDATE_MINISIGN_PUBKEY), so a
      release is never published with a signature the application would refuse (1.9.3, BL-08).
-  The community zip keeps the historical name (no edition suffix), so the update check and its SHA-256 file are unchanged.
+  The community zip keeps the historical name (no edition in it), so the update check and its SHA-256 file are unchanged.
   As every release since 1.9.0, the zip unpacks into one folder named like the zip (the guides say
   `cd CyberRiskGuardian_Desktop_v<version>-<channel>`); `.nojekyll` is kept, the launchers keep their execute bit.
 
@@ -50,6 +52,12 @@ def copy_tree(dst):
             if f in SKIP_FILES or (f.startswith(".") and f != ".nojekyll") or f.endswith((".pyc", ".zip", ".sha256")):
                 continue
             shutil.copy2(os.path.join(root, f), os.path.join(out, f))
+
+
+def asset_name(edition, v, ch):
+    """The release zip name of one edition (1.9.6): the edition before the version, none for Community."""
+    tag = "" if edition == "community" else "_" + edition.capitalize()
+    return f"CyberRiskGuardian_Desktop{tag}_v{v}-{ch}.zip"
 
 
 def set_edition(dst, edition):
@@ -156,8 +164,7 @@ def main():
     ap.add_argument("--sign", metavar="SECRET_KEY", help="minisign secret key: also write <zip>.minisig and verify it")
     a = ap.parse_args()
     v, ch = version()
-    suffix = "" if a.edition == "community" else "-" + a.edition
-    name = f"CyberRiskGuardian_Desktop_v{v}-{ch}{suffix}.zip"
+    name = asset_name(a.edition, v, ch)
     tmp = tempfile.mkdtemp(prefix="crg-pkg-")
     try:
         dst = os.path.join(tmp, name[:-4])          # the folder the zip unpacks into, named like the zip

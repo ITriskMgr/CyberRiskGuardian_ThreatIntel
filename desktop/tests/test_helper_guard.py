@@ -5,8 +5,10 @@
 
     python3 -m unittest discover -s desktop/tests -p "test_*.py"
 """
+import io
 import json
 import os
+import re
 import stat
 import sys
 import tempfile
@@ -463,6 +465,60 @@ class SignedUpdates(unittest.TestCase):
         sig = S.sign(sec, pub, data, trusted_comment="  spaced comment  ")
         self.assertEqual(S.check(data, sig, pub)["status"], "verified")
         self.assertEqual(S.parse_signature(sig)["trusted_comment"], "  spaced comment  ")
+
+
+class UpdateEdition(unittest.TestCase):
+    """1.9.6: the update check offers this copy's own edition only. Until 1.9.5 it took the first ZIP of the newest release,
+    and GitHub lists files by name, so every edition was offered …-beta-commercial.zip."""
+
+    NAMES = ["CyberRiskGuardian_Desktop_Commercial_v1.9.6-beta.zip", "CyberRiskGuardian_Desktop_Commercial_v1.9.6-beta.zip.sha256",
+             "CyberRiskGuardian_Desktop_Educational_v1.9.6-beta.zip", "CyberRiskGuardian_Desktop_v1.9.6-beta.zip",
+             "CyberRiskGuardian_Desktop_v1.9.6-beta.zip.sha256"]
+
+    def _check(self, edition, names):
+        rel = [{"tag_name": "desktop-v1.9.6", "assets": [{"name": n, "size": 1} for n in names]}]
+
+        class R(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+        with mock.patch.object(serve, "EDITION", edition), \
+             mock.patch("urllib.request.urlopen", lambda *a, **k: R(json.dumps(rel).encode())):
+            return serve.update_check()
+
+    def test_each_edition_gets_its_own_zip(self):
+        want = {"community": "CyberRiskGuardian_Desktop_v1.9.6-beta.zip",
+                "commercial": "CyberRiskGuardian_Desktop_Commercial_v1.9.6-beta.zip",
+                "educational": "CyberRiskGuardian_Desktop_Educational_v1.9.6-beta.zip"}
+        for edition, name in want.items():
+            with self.subTest(edition=edition):
+                self.assertEqual(self._check(edition, self.NAMES)["asset"]["name"], name)
+
+    def test_legacy_suffix_names_never_taken(self):
+        legacy = ["CyberRiskGuardian_Desktop_v1.9.7-beta-commercial.zip", "CyberRiskGuardian_Desktop_v1.9.7-beta-educational.zip"]
+        for edition in ("community", "commercial", "educational"):
+            with self.subTest(edition=edition):
+                self.assertEqual(self._check(edition, legacy)["status"], "none")
+        self.assertIsNone(serve._asset_version("CyberRiskGuardian_Desktop_v1.9.5-beta-commercial.zip", "community"))
+
+    def test_no_fallback_to_another_edition(self):
+        """A commercial copy is never offered the Community ZIP (it would carry CIS titles; decision D3)."""
+        self.assertEqual(self._check("commercial", ["CyberRiskGuardian_Desktop_v1.9.6-beta.zip"])["status"], "none")
+
+    def test_packager_names_match_the_helper(self):
+        sys.path.insert(0, os.path.join(APP, "tools"))
+        import package_desktop
+        for edition in package_desktop.EDITIONS:
+            name = package_desktop.asset_name(edition, "1.9.6", "beta")
+            self.assertEqual(serve._asset_version(name, edition), (1, 9, 6))
+            for other in set(package_desktop.EDITIONS) - {edition}:
+                self.assertIsNone(serve._asset_version(name, other))
+        # the update check of 1.9.5 and earlier cannot match the new paid-edition names
+        old = re.compile(r"^CyberRiskGuardian_Desktop_v(\d+\.\d+\.\d+)[A-Za-z0-9._-]*\.zip$")
+        self.assertIsNone(old.match(package_desktop.asset_name("commercial", "1.9.6", "beta")))
+        self.assertIsNone(old.match(package_desktop.asset_name("educational", "1.9.6", "beta")))
 
 
 class WriterEngine(unittest.TestCase):

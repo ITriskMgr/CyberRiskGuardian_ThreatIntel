@@ -1005,7 +1005,36 @@ def run_feeds(job, params, ev):
 UPDATE_REPO = "ITriskMgr/CyberRiskGuardian_ThreatIntel"
 UPDATE_URL = os.environ.get("CRG_UPDATE_URL") or f"https://api.github.com/repos/{UPDATE_REPO}/releases?per_page=30"
 # Only a release carrying the desktop ZIP counts; the same repository also publishes plugin releases.
-DESKTOP_ASSET = re.compile(r"^CyberRiskGuardian_Desktop_v(\d+\.\d+\.\d+)[A-Za-z0-9._-]*\.zip$")
+# 1.9.6: one ZIP per edition. The Community ZIP is CyberRiskGuardian_Desktop_v<version>-<channel>.zip; the other editions
+# carry the edition before the version (CyberRiskGuardian_Desktop_Commercial_v…, …_Educational_v…), a name the pattern of
+# 1.9.5 and earlier cannot match, so those copies are only ever offered the Community ZIP. The helper takes the ZIP of its
+# own edition (js/edition.js) and never another edition's: a copy of one edition must not update itself into another.
+DESKTOP_ASSET = re.compile(r"^CyberRiskGuardian_Desktop(?:_(Commercial|Educational))?_v(\d+\.\d+\.\d+)[A-Za-z0-9._-]*\.zip$")
+# The 1.9.2–1.9.5 edition names put the edition at the end (…-beta-commercial.zip); never read as the Community ZIP.
+LEGACY_EDITION_ASSET = re.compile(r"-(commercial|educational)\.zip$")
+
+
+def _edition():
+    """The edition this copy was packaged as (js/edition.js, written by tools/package_desktop.py); Community otherwise."""
+    try:
+        with open(os.path.join(ROOT, "js", "edition.js"), encoding="utf-8") as fh:
+            m = re.search(r"^export const EDITION = '([a-z]+)';", fh.read(), re.M)
+    except OSError:
+        m = None
+    return m.group(1) if m else "community"
+
+
+EDITION = _edition()
+
+
+def _asset_version(name, edition=None):
+    """The version of a desktop release ZIP when it is this edition's ZIP, else None."""
+    if LEGACY_EDITION_ASSET.search(name):
+        return None
+    m = DESKTOP_ASSET.match(name)
+    if not m or (m.group(1) or "community").lower() != (edition or EDITION):
+        return None
+    return _vtuple(m.group(2))
 UPDATE_UA = "CyberRiskGuardian-Desktop-update-check"
 # 1.9.2 (NV-086) — signed releases. When the author publishes a minisign public key, its text goes here (pinned in the
 # build, like the release repository above); a release then carries "<zip name>.minisig" beside the ZIP and the download
@@ -1068,9 +1097,9 @@ def update_check():
     best = None
     for rel in releases:
         for a in rel.get("assets") or []:
-            m = DESKTOP_ASSET.match(str(a.get("name", "")))
-            if m and (best is None or _vtuple(m.group(1)) > best[0]):
-                best = (_vtuple(m.group(1)), rel, a)
+            ver = _asset_version(str(a.get("name", "")))
+            if ver and (best is None or ver > best[0]):
+                best = (ver, rel, a)
     if not best:
         return {**out, "status": "none", "message": "No desktop release is available yet: the published releases have no ZIP file attached for the desktop."}
     latest, data, asset = best

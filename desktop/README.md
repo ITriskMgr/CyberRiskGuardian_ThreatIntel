@@ -17,7 +17,7 @@ supported by the [CyberRiskGuardian Ontology (CRGO)](https://w3id.org/crgo/).
 
 | | |
 |---|---|
-| **Download** | [`dist/CyberRiskGuardian_Desktop_v1.9.5-beta.zip`](dist/CyberRiskGuardian_Desktop_v1.9.5-beta.zip) — about 7 MB, everything included (Community edition; `…-beta-commercial.zip` cites CIS Controls by identifier only); check it against [`…zip.sha256`](https://github.com/ITriskMgr/CyberRiskGuardian_ThreatIntel/releases/tag/desktop-v1.9.5) from the release |
+| **Download** | [`dist/CyberRiskGuardian_Desktop_v1.9.5-beta.zip`](dist/CyberRiskGuardian_Desktop_v1.9.5-beta.zip) — about 7 MB, everything included (Community edition; `CyberRiskGuardian_Desktop_Commercial_v1.9.5-beta.zip` cites CIS Controls by identifier only); check it against [`…zip.sha256`](https://github.com/ITriskMgr/CyberRiskGuardian_ThreatIntel/releases/tag/desktop-v1.9.5) from the release |
 | **Install** | [`app/INSTALL.md`](app/INSTALL.md) — one page, **in English and in French** |
 | **Print version** | [`app/INSTALL-Windows-macOS-EN-FR.pdf`](app/INSTALL-Windows-macOS-EN-FR.pdf) — Windows and macOS side by side, 14 pages |
 
