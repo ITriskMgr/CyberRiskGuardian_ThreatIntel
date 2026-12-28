@@ -1,7 +1,7 @@
 # Pinned (1.9.0): exact versions tested with this release; Dependabot proposes updates (.github/dependabot.yml).
 cvss==3.6
 openpyxl==3.1.5
-mcp==2.3.0
+mcp==2.4.1
 certifi==2026.10.18
 # optional, for the CyberRiskGuardian Ontology (CRGO 0.11.2; dss/v1 from v0.9.1) and crgo_contract.py:
 # pyoxigraph==0.5.13
